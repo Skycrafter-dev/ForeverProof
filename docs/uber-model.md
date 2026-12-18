@@ -143,7 +143,21 @@ kernel terms account for the whole gain but the budgets.
 | Budgets of the car code, the non-pull forces, the collision response | open: bounds on the vehicle's `ComputeForces` and `AbsorbContact` |
 | Each logged substep is chained to the next; each record comes from the substep code | open: a property of `PhysicsStep2`'s loop |
 
-**On recorded runs** the stage bounds are checked exactly, substep by substep
-(`lake exe vtick <vectors> --gains`), with budgets: car code 0.001 m/s (float
-rounding of a round trip through the car frame), forces 100 m/s² besides the
-pull, collisions 0.1 m/s, post-collision 0, V = 278 m/s.
+**On recorded runs** (`lake exe vtick <vectors> --gains`), the 58 catalog replays
+from start to finish (about 187,000 ticks, all bit-exact against ForeverValidator):
+
+- 93,709 ticks are in the situation (start between 150 and 400 km/h, climb at
+  most half the speed at both ends). The 92,931 without a pull gain at most
+  **2.4 km/h** in a tick (1.6 km/h from 250–290 km/h). **Every tick that gains more
+  than 3 km/h contains a pull** (63 ticks, up to +623 km/h).
+- From 250–290 km/h, 8 ubers (D06, A09 ×2, B15, C14, D13, A12, C07), exponents
+  4.1 to 6.5.
+- The stage bounds are checked **exactly** (rational arithmetic, the same
+  `StageBounded` the theorem uses) on every substep of every tick in the
+  situation: 0 violations, with budgets car code 0.05 m/s (fake contacts, float
+  rounding), forces 100 m/s² besides the pull, collisions 0.1 m/s,
+  post-collision 0, V = 278 m/s. Outside the situation the car code exceeds
+  0.05 m/s on fake-contact maps; the theorem does not need those ticks.
+
+Per substep, in the situation, the largest gains measured: car code 0.1 km/h,
+forces besides the pull 1.2 km/h, collisions 0.1 km/h, post-collision 0.

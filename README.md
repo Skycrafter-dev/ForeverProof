@@ -31,6 +31,7 @@ with machine-checked facts about when the game can produce one.
 | Every float operation is IEEE-754 round-to-nearest-even, x86 SSE semantics (NaNs included) | definition in Lean; checked against hardware and an SSE oracle (`floatdiff`, `arithvectors`) |
 | The Lean tick computes exactly what ForeverValidator's Reference tick computes | **differential tests**: 0 differing bits over the complete dynamic state, on every module and on whole runs (below) |
 | An uber observation is recorded only under the game's conditions, and carries the game's formula | **proved** in Lean (`Uberbug/EngineFacts.lean`) |
+| A speed gain in the situation, above the stage budgets, is a donut pull explained by the kernel | **proved** from the stage budgets (`Uberbug/Theorem.lean`); budgets checked exactly on recorded runs, their proof on the vehicle code open |
 | The uber model finds the real ubers | **checked** on all 63 ubers of a reviewed TAS catalog (below) |
 | ForeverValidator Reference is the game | ForeverValidator's own replay validation (outside this project) |
 
@@ -58,6 +59,15 @@ the catalog at their exact tick. It also catches the 6 candidates the
 catalog's review had rejected because the donut looked inactive at the tick
 boundary: at uber speeds a donut starts, pulls and ends inside one tick, and
 the model sees substeps. On A10, a full 8.80 run has no donut start at all.
+
+**Where speed comes from.** Over the same 58 runs from start to finish, of the
+93,709 ticks between 150 and 400 km/h that neither climb nor fall faster than
+half their speed, none gains more than 2.4 km/h without a donut pull, and every
+tick that gains more than 3 km/h contains one. `near_speed_gain_is_pull` proves
+the general form: under per-stage budgets on the engine (checked exactly on
+every substep of those ticks), a gain above the budgets is a pull, explained by
+the two-line kernel `t²/r · e^((r − R) − 0.2·v_r)`. Proving the budgets
+themselves on the vehicle code is the open part ([docs/uber-model.md](docs/uber-model.md)).
 
 **Speed.** The tick runs on the specification itself (no hardware floats):
 about 5 ms per tick; the A10 vector set (900 ticks) replays in 5 s.

@@ -2364,14 +2364,16 @@ def inBand (lo hi : Float) (v : V3) : Bool :=
   lo ≤ s && s ≤ hi && v.y.abs ≤ v.len / 2
 
 /-- The budgets checked on recorded runs (m/s, exact rationals): forces from an
-    acceleration of `A` = 100 m/s² besides the pulls, collisions 0.1 m/s, car code 0.001 m/s
-    (float rounding of the speed's round trip through the car frame), post-collision 0; the
+    acceleration of `A` = 100 m/s² besides the pulls, collisions 0.1 m/s, car code 0.05 m/s
+    (fake contacts, float rounding of the speed's round trip through the car frame),
+    post-collision 0; checked on the ticks in the situation (start in the band, climb at most
+    half the speed at both ends); the
     pull acts on a speed of at most `V` = 278 m/s (the 1000 km/h cap). -/
 def checkV : ℚ := 278
 def checkBudgets : Uber.Budgets :=
   let A : ℚ := 100
   let cC : ℚ := 1 / 10
-  let cCar : ℚ := 1 / 1000
+  let cCar : ℚ := 1 / 20
   { car := fun _ => 2 * checkV * cCar + cCar * cCar
     forces := fun t => 2 * checkV * (A * t.dt) + (A * t.dt) * (A * t.dt)
     coll := fun _ => 2 * checkV * cC + cC * cC
@@ -2403,13 +2405,13 @@ def gainScan (n : Nat) (s0 : Runtime.SimState) (inputs : Array Runtime.TickInput
     | none => pure ()
     | some inp =>
       st := Runtime.tick st inp
-      let (c, bd) := checkStages massQ (Uber.stagesOfLog corpus st.heap.hms.uberLog)
-      checked := checked + c
-      bad := (bad.zip bd).map fun (x, y) => x + y
       match tickGain (n + i) corpus mass st.heap.hms.uberLog with
       | none => pure ()
       | some g =>
         if inBand lo hi g.v0 && g.v1.y.abs ≤ g.v1.len / 2 then
+          let (c, bd) := checkStages massQ (Uber.stagesOfLog corpus st.heap.hms.uberLog)
+          checked := checked + c
+          bad := (bad.zip bd).map fun (x, y) => x + y
           let gain := kmhF g.v1 - kmhF g.v0
           let without (d : V3) : Float := kmhF (g.v1.sub d) - kmhF g.v0
           let other := g.forces.sub g.pull
