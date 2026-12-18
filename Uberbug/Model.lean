@@ -2,7 +2,7 @@
   The uberbug model.
 
   An uberbug is the game's own donut pull acting on a car that a hit has pushed away from the
-  donut's centre (see the "Uberbug model" write-up). In the order the engine runs it:
+  donut's centre. In the order the engine runs it:
 
   1. **The donut starts** on a collision substep `k` of the car:
      `CSceneVehicleCar::EnterCircularBurnout` runs (gas, brake and steering held, wheels on the

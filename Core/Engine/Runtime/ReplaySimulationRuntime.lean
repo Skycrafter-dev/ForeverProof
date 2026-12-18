@@ -4,7 +4,7 @@
   finish-time estimation (`State::BeforeCollisionSubstep`, `State::AfterCollisionSubstep`,
   `EstimateFinishTime`, `ProbeFinishSubstep`).
 
-  Skipped (as stated by the task): `BuildReplayStuntSimulationState` and every stunt call (stunts
+  Not ported: `BuildReplayStuntSimulationState` and every stunt call (stunts
   are never enabled: `stuntsEnabled` is kept, always false for our runs), `StepOptimizedCpu*`,
   the semantic hashes, `PrepareOptimizedCpuStaticTransforms` /
   `CertifyOptimizedCpuStaticTransformsForAdvance`, the `ReplaySimulationStepExecution` frames

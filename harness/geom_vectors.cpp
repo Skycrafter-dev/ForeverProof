@@ -1,4 +1,4 @@
-// Differential vectors for the geometry-intersection lane.
+// Differential vectors for the geometry-intersection module.
 // Each line: <name> <input words...> ; <output words...>   (hex; floats as raw bits)
 // Mirrors ForeverValidator's surface_geometry_primitives.cpp,
 // gmsurf_shape_intersections.cpp and gmsurf_triangle_intersection.cpp.
@@ -46,7 +46,7 @@
 #include "engine/physics/geometry/gmsurf_shape_intersections.cpp"
 #undef private
 
-// ---- verbatim support bodies (out of lane, see harness/build_geom.sh) ----
+// ---- verbatim support bodies (out of scope, see harness/build_geom.sh) ----
 // Copied unchanged from ForeverValidator; their source files pull in the whole
 // plug-surface / collision-group system, which these vectors do not test.
 // LocatedGmSurf::Surface   (engine/physics/geometry/plug_surface_collision.cpp)

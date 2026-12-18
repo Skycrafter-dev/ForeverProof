@@ -1,8 +1,8 @@
 #!/bin/sh
 # Build the geometry-intersection vector generator from ForeverValidator's real sources.
-# The three lane .cpp files are #included by geom_vectors.cpp (for their file-local helpers),
+# The three module .cpp files are #included by geom_vectors.cpp (for their file-local helpers),
 # so they are not linked separately. The remaining FV objects are linked for their real definitions.
-# Three out-of-lane bodies (LocatedGmSurf::Surface, GmCollision::Neg, GmBoxAligned::LongestAxis)
+# Three out-of-scope bodies (LocatedGmSurf::Surface, GmCollision::Neg, GmBoxAligned::LongestAxis)
 # are copied verbatim into geom_vectors.cpp: their source files drag in the whole plug/collision system.
 set -e
 . "$(dirname "$0")/env.sh"

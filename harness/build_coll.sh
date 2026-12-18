@@ -1,10 +1,10 @@
 #!/bin/sh
-# Build the collision-lane vector generator from ForeverValidator's real sources.
-#   harness/coll_vectors.cpp  #includes the 14 lane sources (collision/*.cpp, world/physics_step.cpp,
+# Build the collision-module vector generator from ForeverValidator's real sources.
+#   harness/coll_vectors.cpp  #includes the 14 module sources (collision/*.cpp, world/physics_step.cpp,
 #                             world/hms_zone_*.cpp) so the real code runs, with private members public.
 #   Dependency sources (dynamics, geometry, core math, scene vehicle math, command buffer, timer)
 #   are compiled as separate units and linked for their real definitions.
-#   harness/coll_stubs.cpp  stubs for the out-of-lane symbols listed in harness/COLL_STATUS.md.
+#   harness/coll_stubs.cpp  stubs for the out-of-scope symbols the generator needs.
 # Usage: harness/build_coll.sh [N]    (N = cases per randomized group; default 40, about 9 MB)
 #        COV=1 harness/build_coll.sh  builds with --coverage -O0 into $BUILD (objects kept).
 set -e

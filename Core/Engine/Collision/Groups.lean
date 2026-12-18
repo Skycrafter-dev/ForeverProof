@@ -9,7 +9,7 @@
 
   Not ported (no effect on values): the `SAgainstGroup` constructors and destructors, the
   `Reset` of `SAgainstGroup` (it clears pointers that the zone sets right after), and
-  `GmBoxAligned::LongestAxis`, which is in the geometry lane (Engine/BoxOps.lean).
+  `GmBoxAligned::LongestAxis`, which is in the geometry module (Engine/BoxOps.lean).
 -/
 import Core.Engine.Collision.Contacts
 import Core.Engine.Collision.Body

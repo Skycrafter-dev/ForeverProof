@@ -5,7 +5,7 @@
 
   State: `s.car`, `s.tuning`, `s.vstruct`, `s.materials`, `s.wheelSurfaces`, `s.race` of the
   `SimState`; the car's physics item is `s.body`. Functions take the `SimState` and return it.
-  `car_.X()` calls of the car lane are `Car.lean` functions on `s.car` (with `c.car` and
+  `car_.X()` calls of the car module are `Car.lean` functions on `s.car` (with `c.car` and
   `carEnvOf s`); `CSceneMobil` methods on the car are `SM` actions on `heap.mobils[body.vehicleMobil]`
   (`runSM`), and `s.car.mobil` is re-synchronised with the heap record afterwards.
 

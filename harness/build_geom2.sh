@@ -1,13 +1,13 @@
 #!/bin/sh
 # Build the mesh / surface / plug-surface geometry vector generator (geom2) from
 # ForeverValidator's real sources, and write harness/geom2_vectors.txt.
-#   harness/geom2_vectors.cpp  includes the lane sources (mesh_octree.cpp,
+#   harness/geom2_vectors.cpp  includes the module sources (mesh_octree.cpp,
 #                              mesh_collision_queries.cpp, surface_mesh_invariants.cpp,
 #                              surface_shape_dispatch.cpp, plug_surface*.cpp) and calls
 #                              geom2StaticMain from harness/geom2_static.cpp, which includes
 #                              static_collision_octree.cpp (separate unit: its helper names clash).
 #   harness/geom2_stubs.cpp    constructors/vtable members of the CMwNod/CPlug bases.
-#   Out-of-lane support (linked as objects): gm_vector, gm_matrix, gm_quaternion, gm_transform,
+#   Out-of-scope support (linked as objects): gm_vector, gm_matrix, gm_quaternion, gm_transform,
 #   binary32_math, gm_bounds, geometry_helpers, surface_geometry_primitives,
 #   gmsurf_shape_intersections, gmsurf_triangle_intersection.
 #   GmBoxAligned::LongestAxis (collision_groups.cpp) is copied verbatim into geom2_vectors.cpp,

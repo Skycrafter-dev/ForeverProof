@@ -1,6 +1,6 @@
 // Differential vectors for the dynamics object layer: hms_item.cpp, hms_corpus_registry.cpp,
 // hms_item_corpuses.cpp, hms_item_collision_properties.cpp, hms_corpus_callbacks.cpp,
-// hms_corpus_water.cpp, hms_poc.cpp and compute_corpus_forces.cpp. The lane sources are
+// hms_corpus_water.cpp, hms_poc.cpp and compute_corpus_forces.cpp. The module sources are
 // #included below, so the real code is what runs; only the external code is mocked.
 //
 // Each line: <name> <input words...> ; <output words...>   (hex unsigned integers)
@@ -49,7 +49,7 @@
 #include "engine/rendering/plug_shader.h"
 #include "engine/rendering/plug_visual.h"
 
-// The lane sources under test.
+// The module sources under test.
 #include "engine/physics/dynamics/hms_item.cpp"
 #include "engine/physics/dynamics/compute_corpus_forces.cpp"
 #include "engine/physics/dynamics/hms_corpus_registry.cpp"

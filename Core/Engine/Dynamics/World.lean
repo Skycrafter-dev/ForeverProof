@@ -87,7 +87,7 @@ structure ItemProps where
 
 /-- `CHmsItem`. Pointers: `solid` indexes `HmsWorld.solids`; `corpuses` are
     corpus ids in vector order; callbacks index `HmsWorld.callbacks`.
-    `hasPortals` stands for `!portals.empty()` (no lane code changes portals). -/
+    `hasPortals` stands for `!portals.empty()` (no ported code changes portals). -/
 structure ItemRec where
   props : ItemProps := {}
   solid : Option Nat := none

@@ -8,7 +8,7 @@
   reserves storage (no effect on values) and is ported as a clear.
   `CHmsCollisionBuffer::GetCollision/AddCollision` (the `CGmCollisionBuffer` interface)
   are the `CollisionBuffer` conversion in `geometryBufferAppend` below, used by the
-  geometry lane's `ComputeCollision` which only appends.
+  geometry module's `ComputeCollision` which only appends.
 -/
 import Core.Engine.Collision.Heap
 
@@ -68,7 +68,7 @@ def bufEmplaceDefault (b : Nat) : WM Nat := do
   setBuf b (arr.push {})
   return arr.size
 
-/-- Appends the contacts `geometry` produced: the geometry lane works on `CollisionBuffer`
+/-- Appends the contacts `geometry` produced: the geometry module works on `CollisionBuffer`
     (`Array Collision`). Existing entries keep their actor fields; new entries are
     default-constructed `SHmsPhysicalCollision`s carrying the geometry's contact. -/
 def bufAbsorbGeometry (b : Nat) (geometry : CollisionBuffer) : WM Unit :=
@@ -77,7 +77,7 @@ def bufAbsorbGeometry (b : Nat) (geometry : CollisionBuffer) : WM Unit :=
       if i < acc.size then acc.set! i { acc[i]! with toCollision := geometry[i]! }
       else acc.push { toCollision := geometry[i]! }) arr
 
-/-- Current contacts as a `CollisionBuffer` (the geometry lane's view of the buffer). -/
+/-- Current contacts as a `CollisionBuffer` (the geometry module's view of the buffer). -/
 def bufAsGeometry (b : Nat) : WM CollisionBuffer := do
   return (← getBuf b).map (·.toCollision)
 

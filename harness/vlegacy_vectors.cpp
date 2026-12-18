@@ -1,6 +1,6 @@
 // Differential vectors for the legacy handling models: scene_vehicle_car_legacy_models.cpp
-// (ComputeForcesModel3..6 and their helpers). The lane source is #included below, so the real
-// code is what runs. Callees that live in other lanes (wheels, handling/burnout, scene vehicle
+// (ComputeForcesModel3..6 and their helpers). The module source is #included below, so the real
+// code is what runs. Callees that live in other modules (wheels, handling/burnout, scene vehicle
 // forces, water, hms item, tick source, geared steer assist) are stand-ins defined at the end of
 // this file. Each stand-in logs one `cb <name> <hash> ; <nd> <index value>... <results...>` line
 // per call: the hash is the FNV-1a of the car-state words before the call followed by the
@@ -10,7 +10,7 @@
 // <results...>` with the hash of the arguments.
 //
 // Case line: <test> <input words...> ; <output words...>   (hex unsigned integers)
-// Floats are raw bits. Tunings: pT (see the vehtune lane). Car subset: pLegacy.
+// Floats are raw bits. Tunings: pT (see the vehtune module). Car subset: pLegacy.
 // Usage: vlegacy_vectors [N]   (N cases per test)
 #include <algorithm>
 #include <cmath>
@@ -44,7 +44,7 @@
 #undef protected
 #undef private
 
-// Lane sources under test (the tuning lane sources give the tuning, its curves and ActiveTuning).
+// Module sources under test (the tuning module sources give the tuning, its curves and ActiveTuning).
 #include "engine/core/func_keys_real.cpp"
 #include "engine/scene/scene_vehicle_math.cpp"
 #include "engine/scene/scene_vehicle_material.cpp"
@@ -723,7 +723,7 @@ static void caseEntry(int which, Rng &r, Words &in, Words &out) {
     pf(out, surf);
 }
 
-// ---- stand-ins for callees owned by other lanes -----------------------------------------------
+// ---- stand-ins for callees owned by other modules -----------------------------------------------
 // Each logs its call (see the header comment). The effects only touch the encoded subset.
 
 unsigned long CSceneVehicleCar::WheelGetCount(void) const {

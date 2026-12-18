@@ -1,6 +1,6 @@
 // Constructors and destructors of the base classes that the generator's car objects are built on
 // (scene_vehicle.cpp, scene_mobil.cpp, scene_object.cpp, hms_corpus.cpp). The bodies are the
-// defaults. The car-lane constructors and destructors are defined by scene_vehicle_car.cpp.
+// defaults. The car-module constructors and destructors are defined by scene_vehicle_car.cpp.
 #define private public
 #define protected public
 #include "engine/scene/scene_vehicle_car.h"

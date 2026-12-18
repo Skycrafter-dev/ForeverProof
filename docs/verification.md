@@ -1,9 +1,11 @@
-# How Core is verified
+# How the engine is verified
 
-Core is a port, so its correctness claim is an equivalence: the Lean
+The engine (`Core/`) is a port, so its correctness claim is an equivalence: the Lean
 tick computes exactly what ForeverValidator's Reference tick computes, bit for
-bit. That equivalence is established by differential testing, not proved; the
-port is written so that it can be tested this way at every level.
+bit. That equivalence is **tested, not proved**: it is the one link between the
+proofs and the game that rests on testing, so the testing is meant to be
+thorough, reproducible and able to fail. The port is written so that it can be
+tested this way at every level.
 
 ## Floats
 
@@ -71,7 +73,7 @@ Sets used so far:
 | A10, scripted drive (driving, ramp, flight) | 9 × 100 |
 | A10, 8.80 replay through the finish (finish-time estimate) | whole run |
 | A01, 17.61 TAS (bugslides, uber at 1022, high-speed pulls) | whole run (1,760) |
-| 58 TAS replays of an uber catalog, 28 maps | 100 ticks from every 400th tick to each uber (365 start states, ~36,500 ticks) |
+| 58 TAS replays, 28 maps of all five series | whole runs, a start state every 100 ticks (1,872 start states, about 187,000 ticks) |
 
 All of them: 0 differing words.
 
@@ -88,7 +90,7 @@ the finish time).
   substep stay. The port first restored everything. It now restores clone
   members only (`restoreClone`), threads the state through the probes, and
   probes into a local collision buffer, as the C++ does.
-- Fake-contact surfaces (11 of the 58 catalog replays, B and D maps; not on A01 or A10): the vehicle
+- Fake-contact surfaces (11 of the 58 replays, on B and D maps; not on A01 or A10): the vehicle
   samples a texture under each wheel to fake bumps. The textures were not part
   of the dumped world, so the port skipped the contacts; found on B11, localized
   to `CreateFakeContacts` by comparing every collision call and every substep

@@ -4,7 +4,7 @@ An uberbug is the game's own donut pull acting on a car that a hit has pushed
 off the donut's circle. The pull corrects the radius with a force that grows
 exponentially with how far, and how fast, the car is moving away from the
 centre, so a car knocked outward on the right substep is thrown at hundreds of
-km/h. This document states the model as `Uberbug` defines it, what is
+km/h. This document states the model as the `Uberbug` library defines it, what is
 proved about it, and how it was checked on real runs.
 
 ## The mechanism, in engine order
@@ -85,7 +85,7 @@ tests check it bit for bit against the C++.
 `lake exe vtick <vectors> --uber` runs the engine over recorded runs and lists
 every donut start followed by a pull.
 
-- **A01, 17.61 TAS, tick 1022** (the uber studied in DonutStudy): the model
+- **A01, 17.61 TAS, tick 1022**: the model
   reports exponent 6.1, radial speed −29.9 m/s and a result of 1091.7 km/h,
   ForeverValidator's numbers.
 - **A01 before the uber** (ticks 981–1018): a 300 km/h bugslide. Its pulls run
@@ -94,7 +94,7 @@ every donut start followed by a pull.
   hit. At such speeds the drift alone, `v² · dt / R`, gives enough outward speed
   for `e^(0.2 · v_out)` to win.
 - **A10, an 8.80 run**: no donut starts at all.
-- **A reviewed TAS uber catalog** (DonutStudy: 69 candidates in 58 replays on
+- **A reviewed TAS uber catalog** (69 candidates in 58 replays on
   28 maps, 63 accepted by review): the model reports all 63 accepted ubers at
   their exact tick. It also reports the 6 the review rejected, mostly because
   "the circular burnout phase is inactive": that check looked at tick

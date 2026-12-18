@@ -14,7 +14,7 @@
     `WheelCallees` that return the new `Sim` (the production wiring records or applies them).
     The dynamics state the car writes (`CHmsDyna::CurrentState`) is held in `ItemView.dyna`.
   * The active tuning (`Tunings()->ActiveTuning()`) is the `tuning` argument.
-  * Functions of other lanes (`BuildWorldComToImpulsePoint`, `BuildPointImpulseTorqueSeed`,
+  * Functions of other modules (`BuildWorldComToImpulsePoint`, `BuildPointImpulseTorqueSeed`,
     `ScaleAndAddPointImpulseAngularDelta`, `SetWheelCount`, `SSurfaceId`/tree lookups,
     `CPlugTree`/`CPlugSurface` accessors, the fake-contact bitmaps, the solid's physical object
     setters, `SState::Reset`, `OnWheelSurfaceUpdated`) are callbacks in `WheelCallees`.
@@ -118,7 +118,7 @@ structure FakeContactImage where
   height : Nat
   pixel : Nat → Nat → UInt8
 
-/-- Callees outside this lane, passed in by the caller. Item and tree writes return the new
+/-- Callees outside this module, passed in by the caller. Item and tree writes return the new
     `Sim`; reads return values. -/
 structure WheelCallees where
   /-- `CHmsItem::AddForce(force, point)`. -/

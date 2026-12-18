@@ -1,12 +1,12 @@
 /-
-  Differential test for the vehicle tuning, powertrain and vehicle-math lane: replays
+  Differential test for the vehicle tuning, powertrain and vehicle-math module: replays
   harness/vehtune_vectors.txt (generated from ForeverValidator's scene_vehicle_car_tuning.cpp,
   scene_vehicle_car_powertrain.cpp, scene_vehicle_math.cpp, scene_vehicle_material.cpp,
   scene_vehicle_struct.cpp and engine/core/func_keys_real.cpp) through the Lean port.
 
   The word order of every encoder is the one of `pT`, `pCar`, `pSlot`, `pKeys`, `pMaterial`,
   `pStruct`, `pStructWheel` and `pWheel` in harness/vehtune_vectors.cpp; the decoders below read
-  the same order. Callees owned by other lanes use the same stand-ins on both sides
+  the same order. Callees owned by other modules use the same stand-ins on both sides
   (`standIns`).
 -/
 import Tests.Harness
@@ -545,7 +545,7 @@ def oCar (c : CarState) : List Nat :=
    bn c.integration.integrateEngine, bn c.integration.zeroHorizontalSpeed,
    bn c.integration.speedBlocked, bn c.integration.speedBlockedSecondary]
 
-/-- Stand-ins for the callees owned by other lanes (same definitions as in the generator). -/
+/-- Stand-ins for the callees owned by other modules (same definitions as in the generator). -/
 def standIns : VehicleCallees where
   wheelUpdateSpeedFromVehicleSpeed := fun w v dt =>
     { w with realTimeState := { w.realTimeState with wheelAngularSpeed := v * flit "0.5" + dt } }

@@ -2,9 +2,9 @@
 # Build the wheel vector generator from ForeverValidator's real scene_vehicle_car_wheels.cpp and
 # write harness/vwheels_vectors.txt.
 #   harness/vwheels_vectors.cpp  includes scene_vehicle_car_wheels.cpp and scene_vehicle_math.cpp;
-#                                the callees of other lanes are stand-ins defined there.
+#                                the callees of other modules are stand-ins defined there.
 #   harness/vwheels_stubs.cpp    constructors / destructors of the car class chain.
-#   Out-of-lane support (linked as objects): gm_vector, gm_matrix, gm_quaternion, gm_transform,
+#   Out-of-scope support (linked as objects): gm_vector, gm_matrix, gm_quaternion, gm_transform,
 #   gm_bounds, gm_func, binary32_math, geometry_helpers, cmw_nod, mw_id, fast_string.
 # Usage: harness/build_vwheels.sh [N]   (N cases per function, default 300)
 set -e

@@ -1,11 +1,11 @@
 /-
-  Differential test for the contact feedback / turbo / water / force-pipeline lane: replays
+  Differential test for the contact feedback / turbo / water / force-pipeline module: replays
   harness/vfeedback_vectors.txt (generated from ForeverValidator's scene_vehicle_car_feedback.cpp)
   through the Lean port (Core/Engine/Vehicle/Feedback.lean).
 
   The word order of every encoder is the one of `pT`, `pCarF`, `pVCS`, `pWheelF`, `pItemF`,
   `pContainerF` and `pKeys` in harness/vfeedback_vectors.cpp; the decoders below read the same
-  order. The callees of other lanes use the same stand-ins on both sides (`standCallees`).
+  order. The callees of other modules use the same stand-ins on both sides (`standCallees`).
 -/
 import Tests.Harness
 import Core.Engine.Vehicle.Feedback

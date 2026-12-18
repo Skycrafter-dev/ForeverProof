@@ -15,7 +15,7 @@
   feedback spring values, the geared-drive radii, `linearSpeedCap`, `reverseGearSpeedThreshold`,
   the dyna-part springs). `VehicleReset()` is a function and is not applied by the defaults.
 
-  Parameters that the C++ reads from outside this lane (the active tuning reached through
+  Parameters that the C++ reads from outside this module (the active tuning reached through
   `Tunings()`, the linear speed of the physics item, the wheel rest rotations, and the calls
   to wheel/collision code) are explicit arguments of the ported functions.
 -/
@@ -477,7 +477,7 @@ def setWheel (c : CarState) (index : Nat) (w : SimulationWheel) : CarState :=
 
 end CarState
 
-/-- Callees outside this lane, passed in by the caller (wheel and collision code). The
+/-- Callees outside this module, passed in by the caller (wheel and collision code). The
     generator's test uses the same deterministic stand-ins on both sides. -/
 structure VehicleCallees where
   /-- `CSceneVehicleCar::WheelUpdateSpeedFromVehicleSpeed(wheel, speed, dt)`. -/

@@ -1,7 +1,7 @@
-// Differential vectors for the mesh / surface / plug-surface geometry lane (geom2).
+// Differential vectors for the mesh / surface / plug-surface geometry module (geom2).
 // Each line: <name> <input words...> ; <output words...>   (hex; floats as raw bits)
 //
-// The lane sources (mesh_octree.cpp, mesh_collision_queries.cpp,
+// The module sources (mesh_octree.cpp, mesh_collision_queries.cpp,
 // surface_mesh_invariants.cpp, surface_shape_dispatch.cpp, plug_surface*.cpp) are
 // #included so that their file-local helpers are reachable. The static octree
 // (static_collision_octree.cpp) has its own translation unit: its helper names
@@ -50,7 +50,7 @@
 #include "engine/physics/geometry/plug_surface_material.cpp"
 #include "engine/physics/geometry/plug_surface_material_library.cpp"
 
-// ---- support bodies from outside the lane (see harness/build_geom2.sh) ----
+// ---- support bodies from outside the module (see harness/build_geom2.sh) ----
 // GmBoxAligned::LongestAxis (engine/physics/collision/collision_groups.cpp), copied unchanged.
 GmAxis GmBoxAligned::LongestAxis(void) const {
     GmAxis axis = GmAxis::X;
@@ -66,8 +66,8 @@ GmAxis GmBoxAligned::LongestAxis(void) const {
 }
 
 // GmCollision_Ellipsoid_Mesh_OptimizedCpu lives in simulation/backends/optimized_cpu (outside
-// this lane). The plug glue is tested with this substitute, and the Lean side is given the
-// ellipsoid query of the lane (GmCollision_Ellipsoid_Mesh) in the same position.
+// this module). The plug glue is tested with this substitute, and the Lean side is given the
+// ellipsoid query of the module (GmCollision_Ellipsoid_Mesh) in the same position.
 int GmCollision_Ellipsoid_Mesh_OptimizedCpu(const LocatedGmSurf &e, const LocatedGmSurf &m,
                                             CGmCollisionBuffer &b) {
     return GmCollision_Ellipsoid_Mesh(e, m, b);

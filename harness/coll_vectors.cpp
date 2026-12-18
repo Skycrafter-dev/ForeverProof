@@ -1,9 +1,9 @@
-// Differential vectors for the collision lane: engine/physics/collision/*.cpp and
+// Differential vectors for the collision module: engine/physics/collision/*.cpp and
 // engine/physics/world/{physics_step,hms_zone_element,hms_zone_lifecycle,hms_zone_registration}.cpp.
 //
-// The lane sources are #included below, so the real code runs (private and protected members are
+// The module sources are #included below, so the real code runs (private and protected members are
 // public in this generator only). Dependency sources (dynamics, geometry, core math, command buffer)
-// are linked as separate objects, and harness/coll_stubs.cpp supplies the out-of-lane definitions.
+// are linked as separate objects, and harness/coll_stubs.cpp supplies the out-of-scope definitions.
 //
 // Each line: <name> <input words...> ; <output words...>   (hex unsigned integers; floats as bits)
 // Input words: the whole collision heap (encWorld, trace empty), then the case arguments.
@@ -53,7 +53,7 @@
 #include "engine/scene/plug_solid.h"
 #include "engine/game/surface_material.h"
 
-// The lane sources under test (one translation unit, so their file-local helpers are reachable).
+// The module sources under test (one translation unit, so their file-local helpers are reachable).
 #include "engine/physics/collision/collision_body_geometry.cpp"
 #include "engine/physics/collision/collision_buffer.cpp"
 #include "engine/physics/collision/collision_contact_payload.cpp"
@@ -439,7 +439,7 @@ static void encField(Enc &e, const CHmsForceField *f, int kind) {
 // Whole collision heap. Sections are always written (empty when unused), in this order:
 // items, corpuses, zones, solids (physical parameters), solid trees, trees, collision zones,
 // buffers, callback kinds, trace (output only).
-// Sphere contacts created by the lanes during a call get the next buffer ids, in creation order
+// Sphere contacts created by the modules during a call get the next buffer ids, in creation order
 // (the owned-contact list of each zone is append-only), as the Lean port appends them.
 static void registerSphereContacts() {
   for (auto *cz : H.collZones)
@@ -758,7 +758,7 @@ static CPlugTree *randTree(int kind, bool withChild, GmBoxAligned *boxOut) {
     c->state_.collisionEnabled = rng() % 6 != 0;
     c->state_.usesLocation = true;
     c->localIso = riso(0.3f);
-    if (rng() % 4 == 0) {  // a group node: no surface (the lanes' null-surface branches)
+    if (rng() % 4 == 0) {  // a group node: no surface (the modules' null-surface branches)
       H.trees.push_back(c);
       t->children.emplace_back(c);
       return t;

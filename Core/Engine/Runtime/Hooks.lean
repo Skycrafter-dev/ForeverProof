@@ -1,5 +1,5 @@
 /-
-  Wiring of the vehicle lanes (Vehicle/*) into the callback records they were ported against, and the
+  Wiring of the vehicle modules (Vehicle/*) into the callback records they were ported against, and the
   bodies of the three `CHmsItem::CCallback` objects of the vehicle mobil (`CbHooks`):
   ComputeForces -> `CSceneVehicleCar::HmsComputeForces`, AfterContacts -> `HmsAfterContacts`,
   AbsorbContact -> `CSceneVehicleCar::AbsorbContact` (the trigger mobils' AbsorbContact is in Wiring.lean).

@@ -5,7 +5,7 @@
   A vehicle `v` is the object index `v`: its `CSceneMobil` part is the mobil `v` (SceneMobil.lean)
   and its `CSceneVehicle` part is `vehicles[v]`.
 
-  Parameters from outside the lane:
+  Parameters from outside the module:
   * `BuildVehicleMaterialsRemap` takes the bound material container itself (`materialContainer`
     holds its id; the caller resolves it).
   * `GetVehicleTuning` takes the resolver of the tuning container (`ActiveTuning()`).

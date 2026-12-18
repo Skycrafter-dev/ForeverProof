@@ -3,7 +3,7 @@
   `CHmsSoundSource` members of `hms_poc.h`.
 
   Not modelled: the `CHmsPoc` base-class constructor and destructor
-  (`hms_zone_element.cpp`, outside this lane), and the `CMwNodRef<CPlugSound>`
+  (`hms_zone_element.cpp`, outside this module), and the `CMwNodRef<CPlugSound>`
   reference count (bookkeeping, no simulated value). `sound` is kept as an id.
 -/
 import Core.Engine.Dynamics.World

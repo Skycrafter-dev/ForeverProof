@@ -1,9 +1,9 @@
 /-
   The callback records that the runtime functions take as an explicit parameter, and the
-  environment record that the car lane reads from the body (`carEnvOf`).
+  environment record that the car module reads from the body (`carEnvOf`).
 
-  `Callees` is built once by the orchestrator (`Wiring.lean`, `callees`): the car lane
-  (`CarCallees`, `VehicleCallees`), the wheel lane (`VehicleWheels.WheelCallees`) and the physics
+  `Callees` is built once by the orchestrator (`Wiring.lean`, `callees`): the car module
+  (`CarCallees`, `VehicleCallees`), the wheel module (`VehicleWheels.WheelCallees`) and the physics
   item callback bodies (`CbHooks`, installed for the duration of `ReplayPhysicsWorld::Step()`).
 -/
 import Core.Engine.Vehicle.Handling
@@ -16,14 +16,14 @@ namespace Forever
 namespace Engine
 namespace Runtime
 
-/-- The callees outside the runtime: car lane, vehicle lane, wheel lane, item callback bodies. -/
+/-- The callees outside the runtime: car module, vehicle module, wheel module, item callback bodies. -/
 structure Callees where
   car : CarCallees
   vehicle : VehicleCallees
   wheels : VehicleWheels.WheelCallees
   hooks : CbHooks
 
-/-- The values the car lane reads from outside the car (`CarEnv`): corpus-local center of mass of
+/-- The values the car module reads from outside the car (`CarEnv`): corpus-local center of mass of
     the vehicle solid (`HmsItem()->Solid()->Physical().Parameters().localCenterOfMass`), the active
     tuning (`Tunings()->ActiveTuning()` is `s.tuning`), `HmsItem()->FirstDyna() != nullptr` and
     `HmsItem()->Solid() != nullptr`. -/

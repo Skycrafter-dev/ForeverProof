@@ -1,8 +1,8 @@
-// Differential vectors for the vehicle tuning / powertrain / vehicle-math lane:
+// Differential vectors for the vehicle tuning / powertrain / vehicle-math module:
 // scene_vehicle_car_tuning.cpp, scene_vehicle_car_powertrain.cpp, scene_vehicle_math.cpp,
 // scene_vehicle_material.cpp, scene_vehicle_struct.cpp and engine/core/func_keys_real.cpp.
-// The lane sources are #included below, so the real code is what runs. Only the callees that
-// live in other lanes are replaced by the stand-ins at the end of this file; the Lean port takes
+// The module sources are #included below, so the real code is what runs. Only the callees that
+// live in other modules are replaced by the stand-ins at the end of this file; the Lean port takes
 // the same stand-ins as parameters (Core/Engine/Vehicle/CarTypes.lean, VehicleCallees).
 //
 // Each line: <name> <input words...> ; <output words...>   (hex unsigned integers)
@@ -37,7 +37,7 @@
 #undef protected
 #undef private
 
-// Lane sources under test.
+// Module sources under test.
 #include "engine/core/func_keys_real.cpp"
 #include "engine/scene/scene_vehicle_math.cpp"
 #include "engine/scene/scene_vehicle_material.cpp"
@@ -45,7 +45,7 @@
 #include "engine/scene/scene_vehicle_car_tuning.cpp"
 #include "engine/scene/scene_vehicle_car_powertrain.cpp"
 
-// ---- stand-ins for callees outside this lane (mirrored in CarTypes.lean / Tests) -------------
+// ---- stand-ins for callees outside this module (mirrored in CarTypes.lean / Tests) -------------
 // WheelUpdateSpeedFromVehicleSpeed: wheelAngularSpeed = speed * 0.5f + dt.
 void CSceneVehicleCar::WheelUpdateSpeedFromVehicleSpeed(SSimulationWheel &wheel,
                                                         float vehicleForwardSpeed, float dt) {
@@ -60,7 +60,7 @@ void CSceneVehicleCar::SSimulationWheel::SRealTimeState::Integrate(float dt) {
     wheelSpinAngle = wheelSpinAngle + wheelAngularSpeed * dt;
     currentVisualSteerAngle = targetVisualSteerAngle;
 }
-// RefreshCollisionTree: no-op in this lane.
+// RefreshCollisionTree: no-op in this module.
 void CSceneVehicleCar::RefreshCollisionTree() {}
 // WheelAt / WheelGetCount: the wheel array of the car.
 CSceneVehicleCar::SSimulationWheel &CSceneVehicleCar::WheelAt(u32 wheelIndex) {
@@ -538,10 +538,10 @@ static void randomTuning(CSceneVehicleCarTuning &t, Rng &r) {
 static CSceneVehicleTunings g_tunings;
 
 // ---- car state -------------------------------------------------------------------------------
-// The car object is built without running the vehicle constructors (out of this lane).
+// The car object is built without running the vehicle constructors (out of this module).
 static CSceneVehicleCar *makeCar(Rng &r, int wheelCount) {
     // Built with the stand-in constructor and never destroyed (the destructor chain is not
-    // part of this lane); the objects are leaked on purpose.
+    // part of this module); the objects are leaked on purpose.
     CSceneVehicleCar *car = new CSceneVehicleCar();
     car->wheels.clear();
     car->wheels.resize(wheelCount);

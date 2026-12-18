@@ -12,7 +12,7 @@
   * `CMwId` is `PlugId` here, because the scene code compares and renames named tree ids
     (`CMwId` as `Option UInt32` cannot hold names).
   * `CPlugTree` methods (plug_tree.cpp), `CSceneObject` base methods (scene_object.cpp) and
-    `CMotion::Stop` are outside this lane: they are the fields of `SceneExt`, taken as
+    `CMotion::Stop` are outside this module: they are the fields of `SceneExt`, taken as
     parameters. Plain reads of the tree record (`MwGetId`, `GetIsRooted`, the child list,
     the dynamic-type flag) read `PlugTreeRec` directly.
 -/
@@ -101,7 +101,7 @@ def fromU32 (n : UInt32) : B32 := Fp.ofInt fmt32 (n.toNat : Int)
 def eraseAt {α : Type} (a : Array α) (k : Nat) : Array α :=
   a.extract 0 k ++ a.extract (k + 1) a.size
 
-/-- Callbacks outside this lane: the `CPlugTree` methods (plug_tree.cpp), the `CSceneObject`
+/-- Callbacks outside this module: the `CPlugTree` methods (plug_tree.cpp), the `CSceneObject`
     base methods (scene_object.cpp) and `CMotion::Stop`. Each is a heap transformer. -/
 structure SceneExt where
   /-- `make_unique<CPlugTree>()`: a new tree record. -/

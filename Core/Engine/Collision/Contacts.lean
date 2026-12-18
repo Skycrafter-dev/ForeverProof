@@ -1,5 +1,5 @@
 /-
-  Port of the contact and impulse code of ForeverValidator's collision lane:
+  Port of the contact and impulse code of ForeverValidator's collision module:
   * `collision_contact_payload.cpp`: the `CHmsCorpus` local-frame payload helpers and the
     `CHmsPhysicalContact` initialisers.
   * `collision_contact_routing.cpp` is in Collision/Zone.lean (sphere contacts, tagging).

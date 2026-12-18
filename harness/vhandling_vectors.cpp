@@ -1,6 +1,6 @@
-// Differential vectors for the geared-drive / burnout lane (scene_vehicle_car_handling.cpp) and the
-// CSceneVehicleCar core lane (scene_vehicle_car.cpp). Both lane sources are #included below, so the
-// real code is what runs. Callees owned by other lanes are the stand-ins at the end of the stand-in
+// Differential vectors for the geared-drive / burnout module (scene_vehicle_car_handling.cpp) and the
+// CSceneVehicleCar core module (scene_vehicle_car.cpp). Both module sources are #included below, so the
+// real code is what runs. Callees owned by other modules are the stand-ins at the end of the stand-in
 // section; Tests/VHandlingVectors.lean uses the same stand-ins (CarCallees / CarEnv in Handling.lean).
 //
 // Each line: <name> <input words...> ; <output words...>   (hex unsigned integers, floats as bits)
@@ -36,7 +36,7 @@
 #undef protected
 #undef private
 
-// Lane sources under test (and the lane's own support sources).
+// Module sources under test (and the module's own support sources).
 #include "engine/core/func_keys_real.cpp"
 #include "engine/scene/scene_vehicle_math.cpp"
 #include "engine/scene/scene_vehicle_car_tuning.cpp"
@@ -73,7 +73,7 @@ struct FakeCorpus : CHmsCorpus {
 };
 static FakeCorpus g_fakeCorpus;
 
-// ---- stand-ins for callees outside the two lanes (mirrored in Tests/VHandlingVectors.lean) ----
+// ---- stand-ins for callees outside the two modules (mirrored in Tests/VHandlingVectors.lean) ----
 // AddVehicleCentralForce(f): force += f.
 void CSceneVehicleCar::AddVehicleCentralForce(const GmVec3 &force) {
     forceAccumulators.force = SceneVehicleMath::Add(forceAccumulators.force, force);
@@ -109,7 +109,7 @@ void CSceneVehicleCar::UpdateParamsFromTuning(void) {
 // WheelGetCount(): the wheel array size.
 unsigned long CSceneVehicleCar::WheelGetCount(void) const { return wheels.size(); }
 
-// CSceneVehicle (base lane): the base part of VehicleReset / OnEnterScene / VehicleUpdateAsync.
+// CSceneVehicle (base module): the base part of VehicleReset / OnEnterScene / VehicleUpdateAsync.
 void CSceneVehicle::VehicleReset(void) {
     water.splashPending = false;
     updateAsync = true;
@@ -757,8 +757,8 @@ static void pGeared(Words &w, const CSceneVehicleCar::SGearedDriveState &g) {
 }
 static void pAccum(Words &w, const CSceneVehicleCar::SForceAccumulators &a) { pv(w, a.force); pv(w, a.impulse); }
 
-// The whole car state (every field the lane reads or writes, except CMwId / CHmsCorpusId members
-// that the lane copies and never changes). Lean: rCarFull / oCarFull.
+// The whole car state (every field the module reads or writes, except CMwId / CHmsCorpusId members
+// that the module copies and never changes). Lean: rCarFull / oCarFull.
 static void pCarFull(Words &w, const CSceneVehicleCar &c) {
     pb(w, c.updateAsync); pb(w, c.networked); pu(w, c.predictionDelayTicks); pf(w, c.asyncPeriodSeconds);
     pv(w, c.water.boxLocal.center); pv(w, c.water.boxLocal.halfExtents);

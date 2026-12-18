@@ -9,7 +9,7 @@
   done in binary64 (`toB64`, `Fp.mul fmt64`, ...), followed by `Fp.toB32` (an implicit/static_cast conversion, not `Binary32::FromDouble`) where C++ stores a
   `float`.
 
-  Callees owned by other lanes (the wheel force, torque and central-force accumulators, the
+  Callees owned by other modules (the wheel force, torque and central-force accumulators, the
   material lookup, the base class `CSceneVehicle` and the solid / dyna of the body) are taken
   through `CarCallees` and explicit arguments (`bodyCenter` is `HmsItem()->Solid()->Physical()
   .Parameters().localCenterOfMass`).
@@ -73,9 +73,9 @@ def d64 (x : B32) : B64 := Fp.toB64 x
 /-- `Binary32::FromUnsignedInteger`: exact conversion followed by one rounding. -/
 def fromUInt (n : UInt32) : B32 := Fp.ofInt fmt32 (n.toNat : Int)
 
-/-! ### Callees of other lanes -/
+/-! ### Callees of other modules -/
 
-/-- Callees of `CSceneVehicleCar` that live outside the handling and car lanes. The generator's
+/-- Callees of `CSceneVehicleCar` that live outside the handling and car modules. The generator's
     test uses the same deterministic stand-ins on both sides. Wheels are addressed by index. -/
 structure CarCallees where
   /-- `CSceneVehicleCar::AddVehicleCentralForce(force)`. -/
@@ -120,7 +120,7 @@ structure CarCallees where
   restoreVehicleRuntimeClone : SceneVehicle → SceneVehicleRuntimeClone → SceneVehicle
   /-- `CSceneVehicleCarWheelSurfaceObserver::PreservesVehicleDynamics()` of an observer id. -/
   observerPreservesDynamics : Nat → Bool
-  /-- `CSceneVehicleCar::~CSceneVehicleCar()` detaches the physics item (outside the lane). -/
+  /-- `CSceneVehicleCar::~CSceneVehicleCar()` detaches the physics item (outside the module). -/
   detachPhysicsItem : CarState → CarState
 
 /-- Values of the body and the tuning container that the C++ reads from outside the car. -/

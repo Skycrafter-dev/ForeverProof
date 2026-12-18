@@ -4,7 +4,7 @@
 
   Every C++ member becomes a function from the car state (plus explicit tuning and item inputs)
   to the new state. Operation order is kept token for token; C++ `x - y` on binary32 is
-  `subF32 x y` (the lane's NaN-operand rule), other binary32 operators are the Lean ones.
+  `subF32 x y` (the module's NaN-operand rule), other binary32 operators are the Lean ones.
 
   Outside state and callees:
   * The physics item (`HmsItem()`, a `CHmsItem`) is the `PhysicsItem` record, threaded with the
@@ -12,7 +12,7 @@
   * `Tunings()->ActiveTuning()` is the `tuning` argument. Functions that call a tuning getter
     which changes a curve (`GetLateralContactSlowDownFromSpeed`, the legacy models) return the
     tuning too.
-  * Callees defined in other lanes (wheels, scene_vehicle, legacy models, dynamics item
+  * Callees defined in other modules (wheels, scene_vehicle, legacy models, dynamics item
     refresh, collision water zone, the vehicle-struct curves) are the `FeedbackCallees` record.
     The vehicle-struct feedback ramp curves are explicit arguments.
   * `CMwCmdBufferCore::Current()->Timer().GetTickTime()` is the `tick` argument.
@@ -95,8 +95,8 @@ structure WaterZoneQuery where
   surfaceHeight : B32
   acceptsRegion : B32 → B32 → B32 → B32 → Bool
 
-/-- Callees owned by other lanes. Each field is named after the C++ member it stands for. The
-    caller supplies implementations that match the other lanes' definitions. -/
+/-- Callees owned by other modules. Each field is named after the C++ member it stands for. The
+    caller supplies implementations that match the other modules' definitions. -/
 structure FeedbackCallees where
   /-- `IsGroundContact()`. -/
   isGroundContact : CarState → Bool

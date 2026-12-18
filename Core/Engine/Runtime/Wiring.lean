@@ -1,9 +1,9 @@
 /-
-  Wiring: every callback record of the vehicle lanes filled with the real Lean function it names
+  Wiring: every callback record of the vehicle modules filled with the real Lean function it names
   (see Hooks.lean for the records and for how the callback bodies reach the car state), then `start`
   and `tick`, the entry points of the verified runtime.
 
-  Records (all built per call from the current state, because the car lane passes the active tuning
+  Records (all built per call from the current state, because the car module passes the active tuning
   by value and the curve-evaluating functions return the tuning, which `Hooks.vehicleCompute` threads
   back into `SimState.tuning`):
   * `VehicleCallees`            -> `Wire.mkVehicleCallees`   (Vehicle/CarTypes.lean)

@@ -7,7 +7,7 @@
   environment inputs) to the new car state, or to the result and the new state. Operation order
   is kept token for token.
 
-  Callees of other lanes (the base class `CSceneVehicle`, `ComputeForces`, the wheel reset, the
+  Callees of other modules (the base class `CSceneVehicle`, `ComputeForces`, the wheel reset, the
   force accumulators, the sound and the observer) are taken from `CarCallees` (Handling.lean)
   and `CarEnv`. `s_TurboRoulettePeriodMs` is `CarConstants.turboRoulettePeriodMs`. `WheelAt` is
   `wheelAt` (Handling.lean). `BindTurboSound` leaves the car unchanged: the sound output is not

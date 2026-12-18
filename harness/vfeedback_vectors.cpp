@@ -1,6 +1,6 @@
-// Differential vectors for the contact feedback / turbo / water / force pipeline lane:
-// ForeverValidator's scene_vehicle_car_feedback.cpp. The lane source is #included below, so the
-// real code is what runs. Callees owned by other lanes (wheels, scene_vehicle, the legacy force
+// Differential vectors for the contact feedback / turbo / water / force pipeline module:
+// ForeverValidator's scene_vehicle_car_feedback.cpp. The module source is #included below, so the
+// real code is what runs. Callees owned by other modules (wheels, scene_vehicle, the legacy force
 // models, the dynamics item, the collision water zone) are the stand-ins at the end of the
 // stand-in section; the Lean port takes the same stand-ins as the FeedbackCallees record
 // (Core/Engine/Vehicle/Feedback.lean, Tests/VFeedbackVectors.lean).
@@ -37,7 +37,7 @@
 #undef protected
 #undef private
 
-// Lane sources under test (the feedback lane) and the support sources it needs.
+// Module sources under test (the feedback module) and the support sources it needs.
 #include "engine/core/func_keys_real.cpp"
 #include "engine/scene/scene_vehicle_math.cpp"
 #include "engine/scene/scene_vehicle_material.cpp"
@@ -125,7 +125,7 @@ void CSceneVehicle::WaterSplash(const GmVec3 &localSpeed) {
     water.splashLocalSpeed = localSpeed;
 }
 
-// Wheels lane (scene_vehicle_car_wheels.cpp).
+// Wheels module (scene_vehicle_car_wheels.cpp).
 int CSceneVehicleCar::IsGroundContact() {
     for (u32 i = 0; i < WheelGetCount(); i++) {
         if (WheelAt(i).realTimeState.contactPresent) return 1;

@@ -9,9 +9,9 @@
   changes `*this` for (only `InstallEmptyCollisionTree`, which records the new root tree) returns
   the new `VehicleBody`.
 
-  Skipped, as stated by the task: the out-of-line `CHmsDyna` / `CHmsCorpus` definitions of this
+  Not ported: the out-of-line `CHmsDyna` / `CHmsCorpus` definitions of this
   file (`CHmsCorpus::SetItem` is the only one used here and is written as `corpusSetItem`; the
-  others exist in the dynamics lane) and the `RuntimeClone` functions (a snapshot is a value copy
+  others exist in the dynamics module) and the `RuntimeClone` functions (a snapshot is a value copy
   of the heap).
 -/
 import Core.Engine.Runtime.Types

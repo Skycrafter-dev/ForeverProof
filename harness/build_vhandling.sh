@@ -1,11 +1,11 @@
 #!/bin/sh
 # Build the burnout / geared-drive / car-core vector generator from ForeverValidator's real sources,
 # and write harness/vhandling_vectors.txt.
-#   harness/vhandling_vectors.cpp  includes the lane sources (scene_vehicle_car_handling.cpp,
+#   harness/vhandling_vectors.cpp  includes the module sources (scene_vehicle_car_handling.cpp,
 #                                  scene_vehicle_car.cpp, scene_vehicle_car_tuning.cpp,
 #                                  scene_vehicle_math.cpp, func_keys_real.cpp) and defines the
-#                                  stand-ins for callees owned by other lanes.
-#   Out-of-lane support (linked as objects): as build_vehtune.sh, and the base-class stubs in
+#                                  stand-ins for callees owned by other modules.
+#   Out-of-scope support (linked as objects): as build_vehtune.sh, and the base-class stubs in
 #   vhandling_stubs.cpp (constructors of CSceneVehicle / CSceneMobil / CHmsCorpus).
 # Usage: harness/build_vhandling.sh [N]   (N cases for cheap functions; tuning-sized ones N/10)
 #        COV=1 harness/build_vhandling.sh  builds with --coverage -O0 (objects stay in $BUILD).

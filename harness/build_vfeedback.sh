@@ -1,13 +1,13 @@
 #!/bin/sh
 # Build the contact feedback / turbo / water / force-pipeline vector generator from
 # ForeverValidator's real scene_vehicle_car_feedback.cpp, and write harness/vfeedback_vectors.txt.
-#   harness/vfeedback_vectors.cpp  includes the lane source (scene_vehicle_car_feedback.cpp) and
+#   harness/vfeedback_vectors.cpp  includes the module source (scene_vehicle_car_feedback.cpp) and
 #                                  the support sources it needs (func_keys_real, scene_vehicle_math,
 #                                  scene_vehicle_material, scene_vehicle_struct,
 #                                  scene_vehicle_car_tuning) and defines the stand-ins for callees
-#                                  owned by other lanes (wheels, scene_vehicle, legacy models,
+#                                  owned by other modules (wheels, scene_vehicle, legacy models,
 #                                  the dynamics item, the collision water zone).
-#   Out-of-lane support (linked as objects): gm_vector, gm_matrix, gm_quaternion, gm_transform,
+#   Out-of-scope support (linked as objects): gm_vector, gm_matrix, gm_quaternion, gm_transform,
 #   binary32_math, geometry_helpers, cmw_nod, mw_id, fast_string.
 # Usage: harness/build_vfeedback.sh [N]   (N cases for cheap functions; the pipeline uses N/10)
 #        COV=1 harness/build_vfeedback.sh  builds with --coverage -O0 (objects stay in $BUILD).

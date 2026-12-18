@@ -1,17 +1,17 @@
-// Out-of-lane definitions for the collision generator (harness/coll_vectors.cpp).
+// Out-of-scope definitions for the collision generator (harness/coll_vectors.cpp).
 //
 // Three kinds of content:
 //  1. Registration accessors of CHmsCorpus, copied verbatim from
 //     ForeverValidator simulation/runtime/replay_vehicle_body.cpp (the replay runtime owns
-//     these bodies; the collision lane calls them through the corpus registration).
-//  2. CPlugTree / CPlugSolid / CPlugPhysicalObject members. The rendering and scene lanes
+//     these bodies; the collision module calls them through the corpus registration).
+//  2. CPlugTree / CPlugSolid / CPlugPhysicalObject members. The rendering and scene modules
 //     (plug_tree*.cpp, plug_solid.cpp) pull in the whole fid/shader/visual system, so only the
 //     members the collision code reads are real: flags (state_), the children vector, the
 //     collision tree pointer and the physical parameters. Every other virtual of CPlugTree is
 //     present for the vtable and aborts if called, so an unexpected call fails loudly.
 //  3. Water-visual and optimized-CPU members: they are reached only by Zone_UpdateWaterHeights
 //     (the water candidate iterators report no candidates) and by the optimized-CPU backend
-//     (out of scope, see COLL_STATUS.md). Both abort when called.
+//     (out of scope). Both abort when called.
 #include <cstdlib>
 #include <memory>
 #include <vector>

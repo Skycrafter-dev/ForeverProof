@@ -8,7 +8,7 @@
   (its curve interpolation mode is changed by `GetAccelFromSpeed` and friends), so these are
   threaded through. The caller stores the returned tuning as the active tuning.
 
-  Callees that live in other lanes (wheels, handling/burnout, scene vehicle forces, water, hms
+  Callees that live in other modules (wheels, handling/burnout, scene vehicle forces, water, hms
   item, tick source) are fields of `LegacyCallees`. Each one takes the car state and its
   arguments and returns the car state after its effect together with its result. They are
   pure, so the test can replay the C++ results (see harness/vlegacy_vectors.cpp).
@@ -48,7 +48,7 @@ def dirtSlideMaterial : Nat := 6
 def signNonNegative (value : B32) : B32 :=
   if value.lt f0 then flit "-1.0" else f1
 
-/-! ### Callees owned by other lanes -/
+/-! ### Callees owned by other modules -/
 
 /-- The callees of the legacy models. Every one takes the car state (its pre-state) and its
     arguments; the wheel arguments are wheel indices. Each returns the car state after the

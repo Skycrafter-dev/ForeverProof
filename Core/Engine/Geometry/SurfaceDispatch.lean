@@ -2,7 +2,7 @@
   Port of ForeverValidator `engine/physics/geometry/surface_shape_dispatch.cpp`
   (per-shape bounding boxes, contact-buffer and rolling-radius queries, and the
   type-directed `Collide` double dispatch) together with the two out-of-file
-  pieces it relies on that are part of this lane: `GmCollision::Neg`
+  pieces it relies on that are part of this module: `GmCollision::Neg`
   (plug_surface_collision.cpp) and the `GmSurf::GetBoundingBox` /
   `GmSurfSphere::GetSphereBoundingBox` / `GmSurfEllipsoid::GetEllipsoidBoundingBox`
   helpers of surface_mesh_invariants.cpp.

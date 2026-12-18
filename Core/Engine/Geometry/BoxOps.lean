@@ -1,5 +1,5 @@
 /-
-  `GmBoxAligned` operations that the geometry lane calls but that are defined in
+  `GmBoxAligned` operations that the geometry module calls but that are defined in
   other ForeverValidator files: `TestInter`, `Union`, `SetMult`/`Mult` (from
   `engine/core/gm_bounds.cpp`) and `LongestAxis` (from
   `engine/physics/collision/collision_groups.cpp`). `std::min`/`std::max` are

@@ -2,7 +2,7 @@
   Port of ForeverValidator `engine/physics/collision/collision_body_geometry.cpp`: the
   collision-body accessors of `CHmsItem`, `CHmsCorpus` and `CPlugTree`.
 
-  `CPlugTree` lives in the rendering lane (`engine/rendering/plug_tree.cpp`); the collision
+  `CPlugTree` lives in the rendering module (`engine/rendering/plug_tree.cpp`); the collision
   code reads only the members below, so they are modelled by `TreeRec` (World.lean) and the
   accessors are ported here (the C++ definitions are in collision_body_geometry.cpp).
 -/

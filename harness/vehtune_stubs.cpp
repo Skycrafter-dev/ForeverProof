@@ -1,4 +1,4 @@
-// Constructors, destructors and small accessors that belong to other lanes (scene_vehicle.cpp,
+// Constructors, destructors and small accessors that belong to other modules (scene_vehicle.cpp,
 // scene_mobil.cpp, scene_vehicle_car.cpp, scene_vehicle_car_wheels.cpp, ...). They are defined
 // here only so that the generator can build a CSceneVehicleCar; the bodies match the sources.
 #define private public

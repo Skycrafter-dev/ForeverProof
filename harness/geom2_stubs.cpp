@@ -1,4 +1,4 @@
-// Out-of-lane base-class members needed only to construct the plug-surface objects of the
+// Out-of-scope base-class members needed only to construct the plug-surface objects of the
 // geom2 generator (CMwNod reference counting, CMwId, CPlug, CPlugMaterial). None of the ported
 // geometry or collision code reads this state. Reference counts never reach zero here, so
 // nodes stay alive for the whole run (the generator leaks them on purpose).

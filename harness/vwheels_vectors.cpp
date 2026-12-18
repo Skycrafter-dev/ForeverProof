@@ -1,5 +1,5 @@
 // Differential vectors for ForeverValidator scene_vehicle_car_wheels.cpp. The real source is
-// #included below. Callees of other lanes (item, trees, bitmaps, materials, physical object,
+// #included below. Callees of other modules (item, trees, bitmaps, materials, physical object,
 // tuning container) are stand-ins defined here; the Lean replay in Tests/VWheelsVectors.lean
 // implements the same formulas (see the callee record WheelCallees in Vehicle/Wheels.lean).
 //
@@ -42,7 +42,7 @@
 #include "engine/scene/scene_vehicle_car_wheels.cpp"
 #include "engine/scene/scene_vehicle_math.cpp"
 
-// Constructors and destructors of the other-lane classes whose objects are static here.
+// Constructors and destructors of the other-module classes whose objects are static here.
 CHmsCorpus::CHmsCorpus(void) {}
 CPlug::CPlug(void) {}
 CPlug::~CPlug(void) {}

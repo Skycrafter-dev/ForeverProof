@@ -1,5 +1,5 @@
 /-
-  Differential test for the wheel lane: replays harness/vwheels_vectors.txt (generated from
+  Differential test for the wheel module: replays harness/vwheels_vectors.txt (generated from
   ForeverValidator's scene_vehicle_car_wheels.cpp by harness/build_vwheels.sh) through the Lean port
   Forever.Engine.Vehicle.Wheels.
 
@@ -10,7 +10,7 @@
     core, the item's effect log, then the case's own outputs.
   * pure cases and surface-handler / wheel-only cases: their own inputs and outputs.
 
-  The callees of other lanes (the item's HmsItem writes, the tree / surface / bitmap / material
+  The callees of other modules (the item's HmsItem writes, the tree / surface / bitmap / material
   lookups, the physical object setters, BuildWorldComToImpulsePoint and friends, SetWheelCount,
   SState::Reset) take the same formulas as the generator's stand-ins.
 -/

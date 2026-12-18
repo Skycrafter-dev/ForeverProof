@@ -8,14 +8,14 @@
   * A `CPlugMaterial` is modelled by its `SurfaceMaterialId`, the only field the
     collision code reads. A null material reference is `none`.
   * `CMwNodRef` holds are pointers in C++; the port holds values (the geometry
-    node and materials are never shared-mutated in this lane).
+    node and materials are never shared-mutated in this module).
   * `CPlugSurfaceGeom::Id`/`SetId` (a `CMwId` asset identity that no collision
     code reads) are not modelled.
   * The C++ null dereferences (`GeomBox()` / `MaterialAt()` on a missing
     geometry or an out-of-range index) are undefined behaviour; the port returns
     the default box / `none` there and documents it per function.
   * `ComputeCollisionOptimizedCpu` calls `GmCollision_Ellipsoid_Mesh_OptimizedCpu`,
-    which is defined outside this lane; it is passed in as a parameter.
+    which is defined outside this module; it is passed in as a parameter.
 -/
 import Core.Engine.Geometry.SurfaceDispatch
 import Core.Engine.Geometry.MeshInvariants
@@ -303,7 +303,7 @@ def plugComputeCollision (pair : PlugSurfaceLocatedPair) (buf : CollisionBuffer)
 
 /-- `CPlugSurface::ComputeCollisionOptimizedCpu(pair, buf)`. A mesh second surface
 takes the optimized sphere query for a sphere first surface and the ellipsoid
-query (`ellipsoidMeshOptimized`, defined outside this lane) for an ellipsoid; every
+query (`ellipsoidMeshOptimized`, defined outside this module) for an ellipsoid; every
 other pairing takes the generic dispatch. -/
 def plugComputeCollisionOptimizedCpu
     (ellipsoidMeshOptimized : Located → Located → CollisionBuffer → Bool × CollisionBuffer)

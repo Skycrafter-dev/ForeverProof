@@ -1,5 +1,5 @@
 /-
-  Heap accessors for the collision lane. Every object of the collision manager lives in the
+  Heap accessors for the collision module. Every object of the collision manager lives in the
   `HmsWorld` heap (see Dynamics/World.lean): collision zones (`CHmsCollisionManager::SZone`),
   their groups, collision buffers, and the plug-tree arena. A pointer is an index.
 -/

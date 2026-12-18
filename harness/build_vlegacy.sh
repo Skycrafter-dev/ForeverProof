@@ -1,11 +1,11 @@
 #!/bin/sh
 # Build the legacy handling model vector generator from ForeverValidator's
 # real sources (scene_vehicle_car_legacy_models.cpp), and write harness/vlegacy_vectors.txt.
-#   harness/vlegacy_vectors.cpp  includes the lane source (scene_vehicle_car_legacy_models.cpp)
+#   harness/vlegacy_vectors.cpp  includes the module source (scene_vehicle_car_legacy_models.cpp)
 #                                and the tuning / math sources it needs, and defines the logged
-#                                stand-ins for callees owned by other lanes (wheels, handling,
+#                                stand-ins for callees owned by other modules (wheels, handling,
 #                                scene vehicle forces, water, hms item, tick source).
-#   Out-of-lane support (linked as objects): gm_vector, gm_matrix, gm_quaternion, gm_transform,
+#   Out-of-scope support (linked as objects): gm_vector, gm_matrix, gm_quaternion, gm_transform,
 #   binary32_math, geometry_helpers, cmw_nod, mw_id, fast_string, and the constructor/vtable
 #   stubs in vehtune_stubs.cpp.
 # Usage: harness/build_vlegacy.sh [N]   (N cases per test)

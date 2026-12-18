@@ -4,7 +4,7 @@
 
   Both C++ functions have the same control flow; they differ only in the detection call
   (`DetectCollisionsCorpus` vs `DetectCollisionsCorpusOptimizedCpu`). The optimized detection is
-  outside this lane (the optimized CPU backend), so `physicsStep2Core` takes the detection as a
+  outside this module (the optimized CPU backend), so `physicsStep2Core` takes the detection as a
   parameter. `PhysicsStep2` passes `CollDetect.detectCollisionsCorpus`.
 
   Boundaries (parameters, named after the C++ callee):

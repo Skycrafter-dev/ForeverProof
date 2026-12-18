@@ -10,10 +10,10 @@
     for owning containers of ids), as in Dynamics/World.lean.
   * `CMwId` is `Option UInt32` (`none` = invalid), as in Vehicle/Struct.lean.
   * Default values are the C++ member initializers. A class with a user-provided constructor
-    takes the constructor's values where the constructor is in the same lane (`CPlugSolid`'s
+    takes the constructor's values where the constructor is in the same module (`CPlugSolid`'s
     physical object applies `SetInertiaMatrixSphere(1)`); the pointer members that the C++
     constructors allocate (`CSceneMobil`'s `hmsItem`) default to `none` and are assigned by
-    the constructing lane.
+    the constructing module.
   * Skipped members: `CSceneMobil::callbackBinding` (`unique_ptr` to the callback binding
     object; the Dynamics layer models callbacks as events, see World.lean) and
     `CPlugSolid::s_ParamId_PackBrotherShaders` (static parameter id, no simulation effect).

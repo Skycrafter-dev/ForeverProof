@@ -229,7 +229,7 @@ def optimizedCpuBoundsIntersect (query candidate : BoxAligned) : Bool :=
 
 /-- `GmCollision_Sphere_Mesh_OptimizedCpu`: the same walk over the mesh's raw
 arrays, with `OptimizedCpuBoundsIntersect`. The sphere-vs-mesh callers outside the
-lane use this one. -/
+module use this one. -/
 def gmCollisionSphereMeshOptimizedCpu (sphere meshLocated : Located) (buf : CollisionBuffer) :
     Bool × CollisionBuffer :=
   sphereMeshWalk sphere meshLocated buf

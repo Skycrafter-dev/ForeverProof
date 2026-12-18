@@ -3,7 +3,7 @@
   (box/segment tests, polygon normals, Iso4 helpers for surfaces, GmSurfMesh
   accessors, GmBoxAligned SAT tests, contact finalisation).
 
-  Two helpers that the lane needs but that live in other C++ files are ported
+  Two helpers that the module needs but that live in other C++ files are ported
   here as well, because the ported functions call them:
   * `GmSurfMesh::ComputePlane` (surface_mesh_invariants.cpp), used by
     `RecomputeAllPlanes`;

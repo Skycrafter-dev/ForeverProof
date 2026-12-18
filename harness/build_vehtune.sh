@@ -1,12 +1,12 @@
 #!/bin/sh
 # Build the vehicle tuning / powertrain / vehicle-math vector generator from ForeverValidator's
 # real sources, and write harness/vehtune_vectors.txt.
-#   harness/vehtune_vectors.cpp  includes the lane sources (scene_vehicle_car_tuning.cpp,
+#   harness/vehtune_vectors.cpp  includes the module sources (scene_vehicle_car_tuning.cpp,
 #                                scene_vehicle_car_powertrain.cpp, scene_vehicle_math.cpp,
 #                                scene_vehicle_material.cpp, scene_vehicle_struct.cpp,
 #                                func_keys_real.cpp) and defines the stand-ins for callees
-#                                owned by other lanes (wheels, collision, dynamics item).
-#   Out-of-lane support (linked as objects): gm_vector, gm_matrix, gm_quaternion, gm_transform,
+#                                owned by other modules (wheels, collision, dynamics item).
+#   Out-of-scope support (linked as objects): gm_vector, gm_matrix, gm_quaternion, gm_transform,
 #   binary32_math, geometry_helpers, cmw_nod, mw_id, fast_string, and the constructor/vtable
 #   stubs in vehtune_stubs.cpp.
 # Usage: harness/build_vehtune.sh [N]   (N cases for cheap functions; tuning-sized ones N/10)

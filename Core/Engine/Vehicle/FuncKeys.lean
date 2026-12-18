@@ -14,7 +14,7 @@ namespace Engine
 
 /-- `x - y` in binary32 with the SSE rule for NaN operands: a NaN operand is returned quieted,
     first operand first, with its sign unchanged. `Fp.sub` is `add x (neg y)`, which flips the
-    sign of a NaN second operand, so the lane subtracts through this helper. -/
+    sign of a NaN second operand, so the module subtracts through this helper. -/
 def subF32 (x y : B32) : B32 :=
   if x.isNaN || y.isNaN then Fp.propagate x y else x - y
 
