@@ -1,0 +1,20 @@
+/.lake/
+/build/
+/third_party/
+# generated test vectors and generator binaries (harness/clean.sh)
+/harness/*_vectors.txt
+/harness/vtick_*/
+/harness/vtick_out/
+/harness/arith_vectors
+/harness/b32math_vectors
+/harness/gm_vectors
+/harness/geom_vectors
+/harness/geom2_vectors
+/harness/dyna_vectors
+/harness/dyna2_vectors
+/harness/coll_vectors
+/harness/vehtune_vectors
+/harness/vwheels_vectors
+/harness/vhandling_vectors
+/harness/vfeedback_vectors
+/harness/vlegacy_vectors

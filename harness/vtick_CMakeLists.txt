@@ -1,0 +1,14 @@
+cmake_minimum_required(VERSION 3.21)
+project(VTick CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(FOREVERVALIDATOR_ENABLE_VULKAN OFF CACHE BOOL "" FORCE)
+set(FOREVERVALIDATOR_BUILD_CLI OFF CACHE BOOL "" FORCE)
+set(FOREVERVALIDATOR_ENABLE_RELEASE_IPO OFF CACHE BOOL "" FORCE)
+add_subdirectory($ENV{FV_ROOT} fv)
+add_executable(vtick_vectors $ENV{VTICK_SRC})
+target_include_directories(vtick_vectors PRIVATE $ENV{FV_ROOT}/src)
+# -ffp-contract=off as the tree's own targets; --wrap intercepts the runtime Step to log the control ticks.
+target_compile_options(vtick_vectors PRIVATE -ffp-contract=off -O2)
+target_link_options(vtick_vectors PRIVATE
+  -Wl,--wrap=_ZN23ReplaySimulationRuntime4StepERK17ReplayControlTick)
+target_link_libraries(vtick_vectors PRIVATE forevervalidator_native forevervalidator_core)

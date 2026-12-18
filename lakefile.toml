@@ -1,0 +1,84 @@
+name = "ForeverProof"
+version = "0.1.0"
+defaultTargets = ["Core", "Uberbug"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+# The engine and its tests use only Lean core and Std (no Mathlib): builds stay quick and test
+# executables small.
+
+# The physics core: IEEE floats and the bit-exact ForeverValidator Reference tick.
+[[lean_lib]]
+name = "Core"
+
+# The uberbug model and the facts it relies on, proved about the core.
+[[lean_lib]]
+name = "Uberbug"
+
+[[lean_lib]]
+name = "Tests"
+globs = ["Tests.Harness"]
+
+# Differential tests (each replays vectors written by a C++ generator in harness/).
+[[lean_exe]]
+name = "floatdiff"
+root = "Tests.FloatDiff"
+
+[[lean_exe]]
+name = "arithvectors"
+root = "Tests.ArithVectors"
+
+[[lean_exe]]
+name = "mathvectors"
+root = "Tests.MathVectors"
+
+[[lean_exe]]
+name = "gmvectors"
+root = "Tests.GmVectors"
+
+[[lean_exe]]
+name = "geomvectors"
+root = "Tests.GeomVectors"
+
+[[lean_exe]]
+name = "geom2vectors"
+root = "Tests.Geom2Vectors"
+
+[[lean_exe]]
+name = "dynavectors"
+root = "Tests.DynaVectors"
+
+[[lean_exe]]
+name = "dyna2vectors"
+root = "Tests.Dyna2Vectors"
+
+[[lean_exe]]
+name = "collvectors"
+root = "Tests.CollVectors"
+
+[[lean_exe]]
+name = "vehtunevectors"
+root = "Tests.VehTuneVectors"
+
+[[lean_exe]]
+name = "vwheels"
+root = "Tests.VWheelsVectors"
+
+[[lean_exe]]
+name = "vhandling"
+root = "Tests.VHandlingVectors"
+
+[[lean_exe]]
+name = "vfeedback"
+root = "Tests.VFeedbackVectors"
+
+[[lean_exe]]
+name = "vlegacy"
+root = "Tests.VLegacyVectors"
+
+[[lean_exe]]
+name = "vtick"
+root = "Tests.VTickVectors"
