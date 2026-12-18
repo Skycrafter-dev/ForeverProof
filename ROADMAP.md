@@ -15,8 +15,9 @@ enough, or from which the finish is too far at the speed cap.
 | # | Phase | Status |
 |---|---|---|
 | 1 | IEEE floats, the engine port, whole-tick differential tests | done |
-| 2 | Whole-tick coverage: donuts, ubers, finish line, fake contacts, 24 maps | done; `Start`/countdown and water open |
+| 2 | Whole-tick coverage: donuts, ubers, finish line, fake contacts, 28 maps | done; `Start`/countdown and water open |
 | 3 | The uberbug model on the engine; the entry and pull facts | done |
+| 3b | Speed-gain theorem: a gain near a speed, above the stage budgets, is a donut pull, explained by the kernel | reduction, kernel, post-collision and integration proved; open: vehicle force and contact budgets (`ComputeForces`, `AbsorbContact` under the situation), substep chaining of the log |
 | 4 | Feasibility numbers: the minimum exponent for a gain, the push it needs, earliest arrival and minimum time to the finish from each place an uber can happen on A10 | next |
 | 5 | Float proof base: rounding-error bounds and monotonicity of every operation; an interval domain proved sound | |
 | 6 | Gain and mechanism lemmas: an uber needs exponent ≥ E*, hence a wheel-contact push of at least δ within one substep | |

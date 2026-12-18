@@ -76,6 +76,7 @@ def substepsOfTick (tick : Nat) (log : Array UberObs) : Array Substep := Id.run 
       cur := some { tick, corpus := c, dt, posBegin := p, velBegin := v, posEnd := p, velEnd := v }
     | .donutEntry e => cur := cur.map fun s => { s with entries := s.entries.push e }
     | .correction k => cur := cur.map fun s => { s with pulls := s.pulls.push k }
+    | .substepStage .. => pure ()
     | .substepEnd _ p v =>
       if let some s := cur then out := out.push { s with posEnd := p, velEnd := v }
       cur := none

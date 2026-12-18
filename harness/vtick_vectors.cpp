@@ -1218,6 +1218,10 @@ int main(int argc, char **argv) {
     std::stringstream in(ss);
     std::string tok;
     while (std::getline(in, tok, ',')) if (!tok.empty()) starts.push_back(std::stoi(tok));
+  } else if (const char *ev = getenv("STARTS_EVERY")) {
+    // every N ticks until the run ends (lines past the end of a replay are dropped)
+    int every = atoi(ev);
+    for (int n = 0; n <= 200000; n += every) starts.push_back(n);
   } else {
     for (int n = 100; n <= 900; n += 100) starts.push_back(n);
   }
@@ -1328,6 +1332,7 @@ int main(int argc, char **argv) {
   // lines
   FILE *f = fopen((outdir + "/vtick_vectors.txt").c_str(), "w");
   for (int n : starts) {
+    if (!snaps.count(n)) continue;  // past the end of the run
     const Snap &s0 = snaps[n];
     Words in;
     for (size_t i = 0; i < 100; ++i) {
@@ -1335,7 +1340,7 @@ int main(int argc, char **argv) {
       // past the end of a replay: pad with the last executed tick (never run, its horizon section is empty)
       encTick(in, g_log[std::min(s0.cursor + i, g_log.size() - 1)]);
     }
-    if (n == starts.front()) fprintf(stderr, "first input tick: period %u time %u (cursor %zu); last %u\n", g_log[s0.cursor].periodMs,
+    if (n == 0 || n == starts.front()) fprintf(stderr, "first input tick: period %u time %u (cursor %zu); last %u\n", g_log[s0.cursor].periodMs,
                           g_log[s0.cursor].timeMs, s0.cursor, g_log[s0.cursor + 99].timeMs);
     fprintf(f, "%d | ", n);
     writeWords(f, s0.dyn); fputs(" | ", f);

@@ -194,7 +194,7 @@ def addTorque (self : HmsDyna) (torque : Vec3) : HmsDyna :=
 /-- The rotation part of `IntegrateStep` for a dynamic body (`dst` already has the linear update).
     Low angular speed copies the rotation; otherwise the quaternion is advanced, normalized and the
     position is shifted so that the centre of mass stays put. -/
-private def integrateRotation (self : HmsDyna) (src dst : HmsStateDyna) (dt : B32) : HmsStateDyna :=
+def integrateRotation (self : HmsDyna) (src dst : HmsStateDyna) (dt : B32) : HmsStateDyna :=
   let angularSpeedLen2 := src.angularSpeed.lengthSquaredYXZ
   if !(DynaConst.vectorLengthEpsilonSquared.lt angularSpeedLen2) then
     { dst with rotation := src.rotation, rotationQuat := src.rotationQuat }

@@ -101,3 +101,49 @@ every donut start followed by a pull.
   boundaries, while at uber speeds a donut starts, pulls and ends inside one
   tick. Each is a real start → pull with a large exponent (for example D06:
   267 → 1025 km/h, exponent 5.3).
+
+## Where speed comes from: the speed-gain theorem
+
+The question the model has to answer for any study (A10 included) is the
+converse: when the car gains speed, *was it* the uber? `Uberbug/SpeedGain.lean`,
+`Kernel.lean` and `Theorem.lean` state and prove it in this form.
+
+**The situation** (`GainSituation`): a tick that starts at a speed in
+`[lo, hi]`, with a rotation speed of at most `Ω`, that neither climbs nor falls
+faster than half its speed at either end (`4·v_y² ≤ |v|²`), and that gains at
+least `G`. All with squared speeds, on the exact values of the floats.
+
+**The stages.** Each collision substep changes the velocity at four stages: the
+car code before the integration, the integration of the forces, the collision
+response, the post-collision replacement. The engine records the velocity at
+each (`UberObs.substepStage`).
+
+**The kernel** (`Kernel.lean`): the pull is two lines of floats,
+
+```
+exponent  = (r − R)·a − v_r·b                 (a = 1, b = 0.2)
+magnitude = (t² / r) · e^exponent
+```
+
+and over a substep it adds at most `K = |magnitude|·dt/m` to the speed, hence at
+most `2·V·K + K²` to the squared speed (V the speed it acts on, at most the cap).
+`radiusCorrection_is_kernel`: every pull the engine applies is exactly this.
+
+**The theorem** (`near_speed_gain_is_pull`): if every stage of every substep
+raises the squared speed by at most its budget, the pull excepted, then a tick
+in the situation whose gain exceeds the budgets contains a pull, and the pulls'
+kernel terms account for the whole gain but the budgets.
+
+| Piece | Status |
+|---|---|
+| The reduction (budgets + kernel ⇒ pull; kernel explains the gain) | proved |
+| The kernel is the engine's pull | proved |
+| Post-collision changes no velocity (budget 0) | proved, on `DoPostCollisionDynamic` |
+| The integration adds exactly `(F·1/m)·dt` per component | proved, on `DoPreCollisionDynamic` |
+| Budgets of the car code, the non-pull forces, the collision response | open: bounds on the vehicle's `ComputeForces` and `AbsorbContact` |
+| Each logged substep is chained to the next; each record comes from the substep code | open: a property of `PhysicsStep2`'s loop |
+
+**On recorded runs** the stage bounds are checked exactly, substep by substep
+(`lake exe vtick <vectors> --gains`), with budgets: car code 0.001 m/s (float
+rounding of a round trip through the car frame), forces 100 m/s² besides the
+pull, collisions 0.1 m/s, post-collision 0, V = 278 m/s.

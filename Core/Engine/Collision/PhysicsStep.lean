@@ -54,6 +54,13 @@ def physicsStep2Core (z : Nat) (schemePeriod : UInt32)
     match observer with
     | some f => f before corpus dt
     | none => pure ()
+  let stage (k : Nat) (corpus : Nat) : WM Unit := do
+    match (← getCorpus corpus).dyna with
+    | some d =>
+      let st := d.currentState
+      let o : UberObs := .substepStage corpus k st.position st.linearSpeed st.angularSpeed st.force st.torque
+      modify fun w => { w with uberLog := w.uberLog.push o }
+    | none => pure ()
   let dt := secondsFromMwTime schemePeriod
   let zr ← getZone z
   let cz := zr.collision.getD 0
@@ -95,19 +102,25 @@ def physicsStep2Core (z : Nat) (schemePeriod : UInt32)
           for _ in [0:substeps - 1] do
             notify true corpus splitDt
             CHmsZoneDynamic.computeCorpusForces z corpus splitDt
+            stage 1 corpus
             CHmsCorpus.modifyDyna corpus fun x => x.doPreCollisionDynamic splitDt
+            stage 2 corpus
             CollHeap.bufClear zb
             detect cz zb corpus
             CollResponse.computeCollisionResponse zb
+            stage 3 corpus
             CHmsCorpus.modifyDyna corpus fun x => x.doPostCollisionDynamic
             notify false corpus splitDt
             remainingDt := remainingDt - splitDt
         notify true corpus remainingDt
         CHmsZoneDynamic.computeCorpusForces z corpus remainingDt
+        stage 1 corpus
         CHmsCorpus.modifyDyna corpus fun x => x.doPreCollisionDynamic remainingDt
+        stage 2 corpus
         CollHeap.bufClear zb
         detect cz zb corpus
         CollResponse.computeCollisionResponse zb
+        stage 3 corpus
         CHmsCorpus.modifyDyna corpus fun x => x.doPostCollisionDynamic
         notify false corpus remainingDt
         CHmsCorpus.modifyDyna corpus fun x => x.copyTempToState

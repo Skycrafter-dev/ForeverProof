@@ -26,6 +26,7 @@
 -/
 import Core.Engine.Runtime.Wiring
 import Uberbug.Model
+import Uberbug.SpeedGain
 open Forever Engine
 
 namespace VT
@@ -2255,6 +2256,166 @@ def uberScan (n : Nat) (s0 : Runtime.SimState) (inputs : Array Runtime.TickInput
     IO.println s!"  tick {n + e.pull.tick}{if e.isUber then " UBER" else ""}: in {fmt1 (kmh e.speedIn)} km/h -> out {fmt1 (kmh e.speedOut)} km/h; nose {fmt1 (fF e.entry.linearSpeed.z * 3.6)} km/h, R {fmt1 (fF c.targetRadius)}, r {fmt1 (fF c.radius)}, radial {fmt1 (fF c.radialSpeed)} m/s, tangent {fmt1 (fF c.tangentSpeed)} m/s, exp {fmt1 (fF c.exponent)}, substeps dt {fF e.start.dt}"
   return (ev.filter (·.isUber)).size
 
+/-! ### Speed-gain scan (`--gains`) -/
+
+structure V3 where
+  x : Float
+  y : Float
+  z : Float
+  deriving Inhabited
+def V3.of (v : Vec3) : V3 := ⟨fF v.x, fF v.y, fF v.z⟩
+def V3.add (a b : V3) : V3 := ⟨a.x + b.x, a.y + b.y, a.z + b.z⟩
+def V3.sub (a b : V3) : V3 := ⟨a.x - b.x, a.y - b.y, a.z - b.z⟩
+def V3.scale (a : V3) (k : Float) : V3 := ⟨a.x * k, a.y * k, a.z * k⟩
+def V3.len (a : V3) : Float := (a.x * a.x + a.y * a.y + a.z * a.z).sqrt
+def V3.zero : V3 := ⟨0, 0, 0⟩
+
+/-- Per tick of the car corpus: speeds at the tick's ends and the velocity change split by stage:
+    `car` (begin -> after forces: car code that sets the speed, e.g. fake contacts), `forces` (the
+    integration of all forces), of which `pull` (the radius corrections' share, F/m·dt toward the
+    centre), `coll` (collision response), `post` (post-collision replacement). -/
+structure TickGain where
+  tick : Nat
+  v0 : V3
+  v1 : V3
+  w0 : Float
+  w1 : Float
+  car : V3 := V3.zero
+  forces : V3 := V3.zero
+  pull : V3 := V3.zero
+  coll : V3 := V3.zero
+  post : V3 := V3.zero
+  pulls : Nat := 0
+  starts : Nat := 0
+  maxExp : Float := 0
+  /-- per-stage speed gains summed over the substeps (m/s): car code, forces minus the pull's
+      share, collision response, post-collision; `kernel` = Σ magnitude/m·dt of the pulls; and the
+      largest single-substep gain of each stage -/
+  gCar : Float := 0
+  gForcesOther : Float := 0
+  gColl : Float := 0
+  gPost : Float := 0
+  kernel : Float := 0
+  mCar : Float := 0
+  mForcesOther : Float := 0
+  mColl : Float := 0
+  mPost : Float := 0
+
+def tickGain (tick corpus : Nat) (mass : Float) (log : Array UberObs) : Option TickGain := Id.run do
+  let mut g : Option TickGain := none
+  let mut vBegin := V3.zero
+  let mut st : Array V3 := #[V3.zero, V3.zero, V3.zero, V3.zero]
+  let mut pos1 := V3.zero
+  let mut dt := 0.0
+  let mut pendingPulls : Array CorrectionObs := #[]
+  for o in log do
+    match o with
+    | .substepBegin c d _ v =>
+      if c == corpus then
+        vBegin := V3.of v
+        dt := fF d
+        pendingPulls := #[]
+        if g.isNone then g := some { tick, v0 := V3.of v, v1 := V3.of v, w0 := 0, w1 := 0 }
+    | .donutEntry e =>
+      if e.started then g := g.map fun x => { x with starts := x.starts + 1 }
+    | .correction k =>
+      pendingPulls := pendingPulls.push k
+      g := g.map fun x => { x with pulls := x.pulls + 1, maxExp := max x.maxExp (fF k.exponent) }
+    | .substepStage c k p v w _ _ =>
+      if c == corpus then
+        st := st.set! k (V3.of v)
+        if k == 1 then
+          pos1 := V3.of p
+          let wl := (V3.of w).len
+          g := g.map fun x => if x.w0 == 0 then { x with w0 := wl } else x
+        if k == 3 then g := g.map fun x => { x with w1 := (V3.of w).len }
+    | .substepEnd c _ v =>
+      if c == corpus then
+        let vEnd := V3.of v
+        let pullDv := pendingPulls.foldl (fun acc k =>
+          let dir := (V3.of k.center).sub pos1
+          let l := dir.len
+          if l > 0 then acc.add (dir.scale (fF k.magnitude / mass * dt / l)) else acc) V3.zero
+        let sp (v : V3) := v.len
+        let gc := sp (st[1]!) - sp vBegin
+        let kernelK := pendingPulls.foldl (fun acc k => acc + (fF k.magnitude).abs / mass * dt) 0.0
+        let gf := sp (st[2]!) - sp (st[1]!) - kernelK
+        let gl := sp (st[3]!) - sp (st[2]!)
+        let gp := sp vEnd - sp (st[3]!)
+        g := g.map fun x => { x with
+          gCar := x.gCar + max gc 0, gForcesOther := x.gForcesOther + max gf 0,
+          gColl := x.gColl + max gl 0, gPost := x.gPost + max gp 0, kernel := x.kernel + kernelK,
+          mCar := max x.mCar gc, mForcesOther := max x.mForcesOther gf, mColl := max x.mColl gl,
+          mPost := max x.mPost gp }
+        g := g.map fun x => { x with
+          v1 := vEnd,
+          car := x.car.add ((st[1]!).sub vBegin),
+          forces := x.forces.add ((st[2]!).sub (st[1]!)),
+          pull := x.pull.add pullDv,
+          coll := x.coll.add ((st[3]!).sub (st[2]!)),
+          post := x.post.add (vEnd.sub (st[3]!)) }
+  return g
+
+def kmhF (v : V3) : Float := v.len * 3.6
+
+/-- In the band: speed in [lo, hi] km/h and |v_y| ≤ speed / 2. -/
+def inBand (lo hi : Float) (v : V3) : Bool :=
+  let s := kmhF v
+  lo ≤ s && s ≤ hi && v.y.abs ≤ v.len / 2
+
+/-- The budgets checked on recorded runs (m/s, exact rationals): forces from an
+    acceleration of `A` = 100 m/s² besides the pulls, collisions 0.1 m/s, car code 0.001 m/s
+    (float rounding of the speed's round trip through the car frame), post-collision 0; the
+    pull acts on a speed of at most `V` = 278 m/s (the 1000 km/h cap). -/
+def checkV : ℚ := 278
+def checkBudgets : Uber.Budgets :=
+  let A : ℚ := 100
+  let cC : ℚ := 1 / 10
+  let cCar : ℚ := 1 / 1000
+  { car := fun _ => 2 * checkV * cCar + cCar * cCar
+    forces := fun t => 2 * checkV * (A * t.dt) + (A * t.dt) * (A * t.dt)
+    coll := fun _ => 2 * checkV * cC + cC * cC
+    post := fun _ => 0 }
+
+/-- Exact check of the four stage inequalities: number of substeps checked and of violations per
+    stage. -/
+def checkStages (mass : ℚ) (ss : List Uber.SubstepStages) : Nat × Array Nat := Id.run do
+  let b := checkBudgets
+  let mut bad : Array Nat := #[0, 0, 0, 0]
+  for t in ss do
+    if !(decide (Uber.E t.v1 ≤ Uber.E t.vBegin + b.car t)) then bad := bad.modify 0 (· + 1)
+    if !(decide (Uber.E t.v2 ≤ Uber.E t.v1 + Uber.pullAllowance checkV mass t + b.forces t)) then
+      bad := bad.modify 1 (· + 1)
+    if !(decide (Uber.E t.v3 ≤ Uber.E t.v2 + b.coll t)) then bad := bad.modify 2 (· + 1)
+    if !(decide (Uber.E t.vEnd ≤ Uber.E t.v3 + b.post t)) then bad := bad.modify 3 (· + 1)
+  return (ss.length, bad)
+
+def gainScan (n : Nat) (s0 : Runtime.SimState) (inputs : Array Runtime.TickInput) (count : Nat)
+    (lo hi minGain : Float) : IO Unit := do
+  let massQ : ℚ := ((s0.heap.hms.solids[s0.body.solid]!).mass.toRat?).getD 1
+  let mut checked := 0
+  let mut bad : Array Nat := #[0, 0, 0, 0]
+  let mass := fF (s0.heap.hms.solids[s0.body.solid]!).mass
+  let corpus := s0.body.corpus
+  let mut st := s0
+  for i in [0:count] do
+    match inputs[i]? with
+    | none => pure ()
+    | some inp =>
+      st := Runtime.tick st inp
+      let (c, bd) := checkStages massQ (Uber.stagesOfLog corpus st.heap.hms.uberLog)
+      checked := checked + c
+      bad := (bad.zip bd).map fun (x, y) => x + y
+      match tickGain (n + i) corpus mass st.heap.hms.uberLog with
+      | none => pure ()
+      | some g =>
+        if inBand lo hi g.v0 && g.v1.y.abs ≤ g.v1.len / 2 then
+          let gain := kmhF g.v1 - kmhF g.v0
+          let without (d : V3) : Float := kmhF (g.v1.sub d) - kmhF g.v0
+          let other := g.forces.sub g.pull
+          IO.println s!"GAIN tick {g.tick} gain {fmt1 gain} v0 {fmt1 (kmhF g.v0)} w0 {fmt1 g.w0} w1 {fmt1 g.w1} vy0 {fmt1 (g.v0.y*3.6)} vy1 {fmt1 (g.v1.y*3.6)} pulls {g.pulls} starts {g.starts} maxExp {fmt1 g.maxExp} | without car {fmt1 (without g.car)} forces {fmt1 (without g.forces)} pull {fmt1 (without g.pull)} otherForces {fmt1 (without other)} coll {fmt1 (without g.coll)} post {fmt1 (without g.post)} | stage gains km/h: car {fmt1 (g.gCar*3.6)} forcesOther {fmt1 (g.gForcesOther*3.6)} coll {fmt1 (g.gColl*3.6)} post {fmt1 (g.gPost*3.6)} kernel {fmt1 (g.kernel*3.6)} | max per substep: car {fmt1 (g.mCar*3.6)} forcesOther {fmt1 (g.mForcesOther*3.6)} coll {fmt1 (g.mColl*3.6)} post {fmt1 (g.mPost*3.6)}"
+  IO.println s!"STAGECHECK N={n} substeps {checked} violations car {bad[0]!} forces {bad[1]!} coll {bad[2]!} post {bad[3]!}"
+
 /-! ### Main -/
 
 def horizons : List Nat := [1, 10, 100]
@@ -2330,6 +2491,12 @@ def main (args : List String) : IO UInt32 := do
         xs := xs.push (← rTickInput)
       pure xs) inW
     let (s0, bad0) := decodeWith (rDyn m) startW
+    if args.contains "--gains" then
+      let avail := ((List.range 3).filter fun hi => !((secs[3 + hi]?).getD #[]).isEmpty).map
+        (fun hi => horizons[hi]!) |>.foldl max 0
+      let band := (optNats args "--band").getD [250, 290]
+      gainScan n s0 inputs avail (band[0]!).toFloat (band[1]!).toFloat 0
+      continue
     if args.contains "--uber" then
       let avail := ((List.range 3).filter fun hi => !((secs[3 + hi]?).getD #[]).isEmpty).map
         (fun hi => horizons[hi]!) |>.foldl max 0

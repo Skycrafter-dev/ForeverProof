@@ -342,6 +342,10 @@ inductive UberObs
   | substepEnd (corpus : Nat) (position linearSpeed : Vec3)
   | donutEntry (e : DonutEntryObs)
   | correction (c : CorrectionObs)
+  /-- a stage inside a substep: 1 after the forces (before integration), 2 after the
+      pre-collision integration, 3 after the collision response; the dyna's position, linear and
+      angular speed, force and torque (world) at that point. -/
+  | substepStage (corpus stage : Nat) (position linearSpeed angularSpeed force torque : Vec3)
   deriving Inhabited, Repr
 
 /-- The whole object heap. `callbacks` holds the dynamic type of each callback object
